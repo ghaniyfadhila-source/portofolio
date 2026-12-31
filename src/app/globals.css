@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #f2ede3;
+  --color-surface: #f6f7f8;
+  --color-surface-warm: #e8e0d2;
+  --color-ink: #171512;
+  --color-ink-soft: #2a2620;
+  --color-text: #1b1814;
+  --color-text-secondary: #5a5348;
+  --color-text-muted: #655d51;
+  --color-on-ink: #f5efe4;
+  --color-on-ink-muted: #b8af9f;
+  --color-accent: #b4452a;
+  --color-accent-on-dark: #e4694a;
+  --color-border: #d9d0c1;
+  --color-border-dark: #3b352d;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-noto-mono), ui-monospace, monospace;
+
+  --radius-card: 4px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1280px;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.94;
+}
