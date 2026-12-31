@@ -343,6 +343,67 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "smart-room",
+    title: "SmartRoom",
+    context: "Lomba",
+    role: "Tim (semua peran)",
+    year: "2026",
+    status: "Finalis Studentpreneur 2026",
+    summary:
+      "Sistem monitoring dan kontrol suhu ruangan: backend Rust, perangkat ESP8266 dengan sensor DHT11, dashboard admin dan pelanggan, plus asisten WhatsApp AI.",
+    lead: "Ruangan yang mengatur suhunya sendiri, dari firmware sampai dashboard dan asisten WhatsApp.",
+    stack: ["Rust", "Axum", "Askama", "PostgreSQL", "ESP8266", "DHT11", "WhatsApp AI (WAHA)", "9Router"],
+    image: {
+      src: "/images/smart-room.webp",
+      alt: "Tangkapan layar dashboard admin SmartRoom: menu pelanggan, room dan hardware, WhatsApp, serta pemakaian token LLM",
+      caption: "Dashboard admin: pelanggan, room dan hardware, serta pemantauan WhatsApp.",
+    },
+    links: [],
+    sections: [
+      {
+        id: "ringkasan",
+        title: "Ringkasan",
+        body: [
+          "SmartRoom adalah sistem monitoring dan pengendalian suhu ruangan yang menghubungkan perangkat keras, server web, dan asisten percakapan. Perangkat ESP8266 dengan sensor DHT11 mengirim pembacaan suhu dan kelembapan, server menyimpannya di PostgreSQL, dan pengguna memantau serta mengubah mode lewat dashboard.",
+          "Proyek ini dikerjakan untuk Lomba Studentpreneur Tingkat Nasional 2026 dan menjadi finalis. Saya mengerjakan semua peran dalam tim, dari backend dan antarmuka sampai firmware.",
+        ],
+      },
+      {
+        id: "masalah",
+        title: "Masalah & tujuan",
+        body: [
+          "Ruangan yang dipakai untuk belajar, bekerja, atau menginap sering terlalu panas atau terlalu dingin, sementara pendingin dijalankan manual. Akibatnya pemakaian listrik boros dan suhu tidak pernah benar-benar sesuai kebutuhan.",
+          "Tujuannya adalah sistem yang bisa memantau suhu secara terus-menerus, menjalankan pendingin berdasarkan jadwal atau ambang suhu, dan memberi kendali jarak jauh tanpa harus membuka aplikasi khusus. Karena target penggunanya rumah tangga dan kos, biaya pemakaian listrik juga perlu ditampilkan agar keputusan pemakaian lebih sadar.",
+        ],
+      },
+      {
+        id: "solusi",
+        title: "Solusi & fitur",
+        body: [
+          "Backend ditulis dengan Rust memakai Axum dan template Askama, dengan PostgreSQL sebagai basis data. Ada dua jenis akun: admin yang mengelola perangkat dan pelanggan, serta pelanggan yang memantau ruangan miliknya sendiri.",
+          "Dashboard menampilkan suhu dan kelembapan terkini, riwayat pembacaan, mode operasi, dan estimasi daya. Tiga mode tersedia: Manual untuk menyalakan atau mematikan pendingin langsung, Schedule untuk mengikuti jadwal, dan Temperature untuk menjaga ambang suhu tertentu.",
+          "Firmware pada ESP8266 membaca sensor DHT11 dan berkomunikasi dengan server. Selain dashboard, pengguna dapat bertanya dan memberi perintah lewat WhatsApp melalui integrasi WhatsApp AI berbasis WAHA dengan 9Router sebagai lapisan model, misalnya menanyakan suhu ruangan atau mengganti mode.",
+        ],
+      },
+      {
+        id: "tantangan",
+        title: "Tantangan",
+        body: [
+          "Menyatukan perangkat, server, dan kanal percakapan menuntut kesepakatan kontrak data yang ketat. Pembacaan sensor harus tervalidasi sebelum disimpan, dan perintah dari WhatsApp harus melewati otorisasi yang sama ketatnya dengan dashboard, karena nomor telepon mudah dipalsukan bila tidak diverifikasi.",
+          "Estimasi daya juga bukan angka tunggal: durasi pemakaian, daya perangkat, dan tarif listrik harus dihitung konsisten agar tampilan biaya tidak menyesatkan. Penjadwalan memakai zona waktu yang benar supaya jadwal tidak bergeser.",
+        ],
+      },
+      {
+        id: "hasil",
+        title: "Hasil & status",
+        body: [
+          "SmartRoom menjadi finalis Lomba Studentpreneur Tingkat Nasional 2026 yang diselenggarakan Lembaga Kewirausahaan UDINUS pada 22–23 Desember 2026. Sistem mencakup dashboard admin dan pelanggan, tiga mode operasi, estimasi daya, serta asisten WhatsApp.",
+          "Repository bersifat privat karena memuat konfigurasi perangkat dan data pelanggan, sehingga tidak ada tautan demo atau sumber di halaman ini. Proyek ini mengajarkan saya bahwa produk IoT yang baik adalah produk yang bisa dipercaya: data akurat, akses terkendali, dan biaya yang transparan.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
