@@ -46,10 +46,11 @@ export function SiteHeader() {
   const pathname = usePathname();
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const activeIndex = mobilePages.findIndex((page) => isActive(page.href));
 
   return (
     <>
-      <header className="hidden border-b border-border bg-canvas md:block">
+      <header className="sticky top-0 z-40 hidden border-b border-border bg-canvas md:block">
         <div className="shell flex h-20 items-center justify-between gap-8">
           <Link href="/" className="group flex flex-col">
             <span className="text-lg font-semibold tracking-tight">{site.name}</span>
@@ -86,7 +87,18 @@ export function SiteHeader() {
         aria-label="Navigasi utama seluler"
         className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:hidden"
       >
-        <ul className="flex h-[72px] w-[350px] max-w-full items-stretch justify-around rounded-3xl bg-ink">
+        <ul className="relative flex h-[72px] w-[350px] max-w-full items-stretch justify-around rounded-3xl bg-ink">
+          {activeIndex >= 0 ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/4 text-on-ink transition-transform duration-300 ease-out"
+              style={{ transform: `translateX(${activeIndex * 100}%)` }}
+            >
+              <span className="absolute -top-5 left-1/2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full bg-accent ring-4 ring-canvas">
+                <Icon name={mobilePages[activeIndex].icon} />
+              </span>
+            </span>
+          ) : null}
           {mobilePages.map((page) => {
             const active = isActive(page.href);
             return (
@@ -98,13 +110,7 @@ export function SiteHeader() {
                     active ? "text-on-ink" : "text-on-ink-muted"
                   }`}
                 >
-                  <span
-                    className={
-                      active
-                        ? "absolute -top-5 flex h-10 w-10 items-center justify-center rounded-full bg-accent text-on-ink ring-4 ring-canvas"
-                        : "flex h-10 w-10 items-center justify-center"
-                    }
-                  >
+                  <span className={`flex h-10 w-10 items-center justify-center ${active ? "invisible" : ""}`}>
                     <Icon name={page.icon} />
                   </span>
                   <span className="label text-[10px]">{page.label}</span>

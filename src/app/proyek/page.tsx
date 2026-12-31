@@ -30,9 +30,9 @@ export default function ProjectsPage() {
         </p>
       </header>
 
-      <section className="mt-12 grid gap-6 lg:grid-cols-2" aria-label="Daftar proyek">
+      <section className="mt-12 grid auto-rows-fr gap-6 lg:grid-cols-2" aria-label="Daftar proyek">
         {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} index={index} variant={index === 0 ? "featured" : "card"} />
+          <ProjectCard key={project.slug} project={project} index={index} />
         ))}
       </section>
 

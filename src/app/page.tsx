@@ -21,16 +21,11 @@ const ticker = [
 ];
 
 export default function HomePage() {
-  const [featured, ...rest] = projects;
-  const cards = rest.slice(0, 2);
-  const rows = rest.slice(2);
-
   return (
     <>
       <JsonLd data={[personLd, websiteLd]} />
       <section className="shell grid gap-12 pb-16 pt-12 md:grid-cols-[1.35fr_1fr] md:items-end md:pb-20 md:pt-20">
         <div>
-          <p className="label text-text-muted">Portofolio 2026 · {site.location}</p>
           <h1 className="mt-6">
             <span className="label block text-text-secondary">{site.name}</span>
             <span className="display mt-4 block text-[clamp(2.75rem,7vw,5.75rem)]">
@@ -40,7 +35,7 @@ export default function HomePage() {
             </span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
-            {intro} Siswa PPLG {site.school}, {site.location}.
+            {intro} Siswa SMK Jurusan PPLG {site.school}, {site.location}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/proyek">Lihat 6 proyek</Button>
@@ -51,7 +46,7 @@ export default function HomePage() {
           <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-5">
             <div>
               <dt className="label text-text-muted">Status</dt>
-              <dd className="mt-1 text-sm leading-snug">Siswa PPLG SMKN 9 Semarang</dd>
+              <dd className="mt-1 text-sm leading-snug">Siswa SMKN 9 Semarang</dd>
             </div>
             <div>
               <dt className="label text-text-muted">Lokasi</dt>
@@ -63,16 +58,22 @@ export default function HomePage() {
             </div>
           </dl>
         </div>
-        <figure className="justify-self-center md:justify-self-end">
-          <Image
-            src={site.photo}
-            alt={site.photoAlt}
-            width={720}
-            height={720}
-            priority
-            sizes="(min-width: 768px) 360px, 280px"
-            className="h-[260px] w-[260px] rounded-full object-cover md:h-[340px] md:w-[340px]"
-          />
+        <figure className="w-full max-w-[350px] justify-self-center md:max-w-[420px] md:justify-self-end">
+          <div className="relative">
+            <Image
+              src={site.photo}
+              alt={site.photoAlt}
+              width={800}
+              height={1029}
+              priority
+              sizes="(min-width: 768px) 420px, 350px"
+              className="aspect-[7/8] w-full rounded-t-full rounded-b-[18px] border border-border object-cover md:aspect-[7/9]"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute right-3.5 top-4 size-3.5 rounded-full bg-accent md:right-6 md:top-[22px] md:size-4"
+            />
+          </div>
           <figcaption className="label mt-4 text-center text-text-muted md:text-right">
             {site.name} · {site.role}
           </figcaption>
@@ -80,9 +81,9 @@ export default function HomePage() {
       </section>
 
       <div className="overflow-hidden border-y border-ink bg-ink py-3 text-on-ink" aria-hidden="true">
-        <div className="ticker flex w-max gap-10 whitespace-nowrap">
+        <div className="ticker flex w-max whitespace-nowrap">
           {[0, 1].map((copy) => (
-            <div key={copy} className="flex gap-10">
+            <div key={copy} className="flex gap-10 pr-10">
               {ticker.map((item) => (
                 <span key={`${copy}-${item}`} className="label">
                   {item} <span className="text-accent-on-dark">·</span>
@@ -95,20 +96,10 @@ export default function HomePage() {
 
       <section className="shell mt-16" aria-labelledby="proyek-beranda">
         <SectionHeader index="01" title="Proyek" href="/proyek" />
-        <div className="mt-8 grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <ProjectCard project={featured} index={0} variant="featured" />
-          </div>
-          <ProjectCard project={cards[0]} index={1} />
-        </div>
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
-          <ProjectCard project={cards[1]} index={2} />
-          <div className="lg:col-span-2">
-            {rows.map((project, i) => (
-              <ProjectCard key={project.slug} project={project} index={i + 3} variant="row" />
-            ))}
-            <div className="border-t border-border" />
-          </div>
+        <div className="mt-8 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
+          ))}
         </div>
       </section>
 
