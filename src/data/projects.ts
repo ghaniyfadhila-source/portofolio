@@ -280,6 +280,69 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "semarang-bakery",
+    title: "Semarang Bakery",
+    context: "Tugas Sekolah",
+    role: "Solo",
+    year: "2026",
+    status: "Live",
+    summary:
+      "Landing page toko roti dengan katalog produk, cerita toko, dan riwayat pesanan, dibangun dari HTML, CSS, dan JavaScript.",
+    lead: "Halaman katalog untuk toko roti lokal: produk terlaris, cerita toko, dan pesanan dalam satu gulir.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    image: {
+      src: "/images/semarang-bakery.webp",
+      alt: "Tangkapan layar beranda Semarang Bakery: judul besar, foto roti, dan katalog produk terlaris",
+      caption: "Beranda Semarang Bakery dengan katalog produk dan foto asli.",
+    },
+    links: [
+      { label: "Demo", href: "https://tokorotifadhil.vercel.app/", kind: "demo" },
+      { label: "Source GitHub", href: "https://github.com/ghaniyfadhila-source/tokoroti", kind: "source" },
+    ],
+    sections: [
+      {
+        id: "ringkasan",
+        title: "Ringkasan",
+        body: [
+          "Semarang Bakery adalah landing page untuk toko roti lokal. Halaman ini menampilkan produk terlaris, cerita toko, produk spesial, dan riwayat pesanan, semuanya dalam satu halaman yang bisa digulir dari atas ke bawah.",
+          "Sama seperti tugas klinik, proyek ini dibangun dengan HTML, CSS, dan JavaScript murni tanpa framework atau proses build, lalu di-deploy ke Vercel.",
+        ],
+      },
+      {
+        id: "masalah",
+        title: "Masalah & tujuan",
+        body: [
+          "Toko roti kecil sering hanya mengandalkan unggahan media sosial. Foto produk tenggelam oleh unggahan baru, daftar harga sulit dicari, dan calon pembeli harus bertanya satu per satu.",
+          "Tujuannya adalah satu halaman yang langsung menjawab tiga hal: roti apa yang dijual, seperti apa tokonya, dan bagaimana cara memesan. Halaman harus enak dibaca di ponsel karena sebagian besar pembeli membuka tautan dari pesan singkat.",
+        ],
+      },
+      {
+        id: "solusi",
+        title: "Solusi & fitur",
+        body: [
+          "Bagian pembuka memakai judul besar dan foto roti sebagai daya tarik utama. Katalog produk terlaris menampilkan nama, deskripsi singkat, dan harga, diikuti bagian tentang toko dan produk spesial untuk pesanan khusus seperti kue ulang tahun dan kue lapis.",
+          "Riwayat pesanan memberi gambaran bagaimana pesanan dicatat, sementara JavaScript menangani interaksi ringan seperti menu dan animasi hover pada kartu produk. Efek gerak dibuat halus dan singkat agar tidak mengganggu pembacaan.",
+        ],
+      },
+      {
+        id: "tantangan",
+        title: "Tantangan",
+        body: [
+          "Tantangan utamanya adalah menata lebih dari sepuluh foto produk agar halaman tetap ringan dan rapi. Tanpa sistem grid dari framework, saya mengatur sendiri kolom, jarak, dan rasio gambar, lalu memastikan tata letak tidak pecah di layar kecil.",
+          "Konsistensi tipografi juga menuntut perhatian: satu halaman panjang mudah terasa berantakan kalau ukuran judul dan jarak antar bagian tidak mengikuti pola yang sama.",
+        ],
+      },
+      {
+        id: "hasil",
+        title: "Hasil & status",
+        body: [
+          "Halaman berjalan live di tokorotifadhil.vercel.app dan seluruh bagian dapat diakses dari satu gulir. Source tersedia di GitHub.",
+          "Proyek ini melatih selera visual dan dasar tata letak yang kemudian saya bawa ke proyek yang lebih besar: hierarki yang jelas, foto sebagai bukti, dan halaman yang tetap nyaman di ponsel.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
