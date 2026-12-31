@@ -217,6 +217,69 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "klinik-dr-alini",
+    title: "Klinik Dr. Alini",
+    context: "Tugas Sekolah",
+    role: "Solo",
+    year: "2026",
+    status: "Live",
+    summary:
+      "Situs profil klinik dr. Alini Hafiz, SpOG(K)-KFM: profil dokter, layanan dan biaya, galeri, kontak, serta rancangan antrian online.",
+    lead: "Informasi praktik dokter spesialis obstetri dan ginekologi dalam situs multi-halaman yang ringan.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    image: {
+      src: "/images/klinik-dr-alini.webp",
+      alt: "Tangkapan layar beranda Klinik Dr. Alini Hafiz: nama dokter spesialis, foto, dan navigasi layanan",
+      caption: "Beranda klinik: identitas dokter dan jalan cepat ke layanan.",
+    },
+    links: [
+      { label: "Demo", href: "https://klinik-dr-alini.vercel.app/", kind: "demo" },
+      { label: "Source GitHub", href: "https://github.com/ghaniyfadhila-source/klinikDrAlini", kind: "source" },
+    ],
+    sections: [
+      {
+        id: "ringkasan",
+        title: "Ringkasan",
+        body: [
+          "Klinik Dr. Alini adalah situs profil praktik dr. Alini Hafiz, SpOG(K)-KFM, dokter spesialis obstetri dan ginekologi. Situs memuat profil dokter, daftar layanan beserta biaya, galeri, halaman kontak, dan satu halaman yang menjelaskan rancangan pendaftaran antrian online.",
+          "Situs dibangun tanpa framework: HTML, CSS, dan JavaScript murni yang dipecah menjadi beberapa halaman dan di-deploy ke Vercel. Tujuannya adalah tugas sekolah yang menuntut struktur informasi lengkap tanpa bantuan generator.",
+        ],
+      },
+      {
+        id: "masalah",
+        title: "Masalah & tujuan",
+        body: [
+          "Pasien membutuhkan informasi praktik yang jelas sebelum datang: siapa dokternya, layanan apa yang tersedia, berapa biayanya, kapan jadwalnya, dan bagaimana menghubungi klinik. Informasi yang tersebar di unggahan media sosial menyulitkan pasien membandingkan dan memutuskan.",
+          "Tugas ini meminta satu situs yang menjawab pertanyaan tersebut sekaligus menunjukkan pemahaman alur layanan kesehatan, termasuk gambaran pendaftaran antrian online yang belum tentu langsung diterapkan di klinik.",
+        ],
+      },
+      {
+        id: "solusi",
+        title: "Solusi & fitur",
+        body: [
+          "Beranda memperkenalkan dokter dan navigasi utama. Halaman profil memuat latar pendidikan dan keahlian, halaman layanan merinci tindakan dan biaya, halaman galeri menampilkan foto fasilitas, dan halaman kontak menyediakan alamat serta kanal komunikasi.",
+          "Halaman backend menjelaskan rancangan antrian online: pasien mengambil nomor, mengisi data, lalu menerima estimasi waktu tunggu, sementara petugas memantau daftar antrean. Rancangan ini ditulis sebagai penjelasan alur, bukan sistem yang berjalan, supaya batas antara konsep dan implementasi tetap jujur.",
+        ],
+      },
+      {
+        id: "tantangan",
+        title: "Tantangan",
+        body: [
+          "Tanpa framework, setiap halaman harus mengulang struktur navigasi dan gaya. Menjaga konsistensi di lima halaman berarti disiplin pada kelas CSS dan urutan elemen, karena tidak ada komponen yang bisa dipakai ulang secara otomatis.",
+          "Galeri berisi banyak foto berukuran besar, jadi tata letak dan ukuran gambar harus diatur agar halaman tetap ringan. Saya juga membiasakan diri memeriksa hierarki heading dan teks alternatif gambar, karena situs layanan kesehatan harus bisa dibaca semua orang, termasuk lewat pembaca layar.",
+        ],
+      },
+      {
+        id: "hasil",
+        title: "Hasil & status",
+        body: [
+          "Situs berjalan live di Vercel dan seluruh halaman dapat dibuka dari navigasi. Source tersedia di GitHub sebagai rujukan tugas.",
+          "Proyek ini terlihat sederhana, tetapi mengajarkan dasar yang sering terlewat: struktur informasi, konsistensi visual tanpa alat bantu, dan kejujuran dalam memisahkan rancangan dari fitur yang benar-benar ada.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
