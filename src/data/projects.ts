@@ -153,6 +153,70 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "isyaratkita",
+    title: "IsyaratKita",
+    context: "Proyek Pribadi",
+    role: "Solo",
+    year: "2026",
+    status: "Live",
+    summary:
+      "Penerjemah dua arah antara Bahasa Isyarat SIBI dan suara atau teks, memakai kamera, MediaPipe, dan penjelasan dari Gemini.",
+    lead: "Menjembatani teman Tuli dan teman dengar lewat isyarat tangan, suara, dan teks dalam satu halaman web.",
+    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "MediaPipe Tasks Vision", "Gemini API", "Web Speech API"],
+    image: {
+      src: "/images/isyaratkita.webp",
+      alt: "Tangkapan layar beranda IsyaratKita: judul penerjemah Bahasa Isyarat SIBI dan navigasi ke mode terjemahan serta kamus",
+      caption: "Beranda IsyaratKita: pintu masuk penerjemah dua arah dan kamus SIBI.",
+    },
+    links: [
+      { label: "Demo", href: "https://www.isyaratkita.web.id/", kind: "demo" },
+      { label: "Source GitHub", href: "https://github.com/ghaniyfadhila-source/IsyaratKita", kind: "source" },
+    ],
+    sections: [
+      {
+        id: "ringkasan",
+        title: "Ringkasan",
+        body: [
+          "IsyaratKita adalah aplikasi web penerjemah dua arah antara Bahasa Isyarat Indonesia (SIBI) dan suara atau teks. Satu arah mengubah ucapan dan tulisan menjadi rangkaian kartu peragaan isyarat, arah lain membaca gerakan tangan dari kamera dan mengubahnya menjadi kata, lalu membacakannya dengan suara.",
+          "Semua pemrosesan kamera berjalan di peramban memakai MediaPipe Tasks Vision. Tidak ada video yang dikirim ke server, sehingga privasi pengguna tetap terjaga dan aplikasi bisa berjalan sebagai situs statis.",
+        ],
+      },
+      {
+        id: "masalah",
+        title: "Masalah & tujuan",
+        body: [
+          "Komunikasi antara teman Tuli dan teman dengar sering bergantung pada juru isyarat yang tidak selalu ada. Alat penerjemah yang tersedia umumnya berbayar, memerlukan aplikasi terpisah, atau hanya mendukung satu arah.",
+          "Tujuannya adalah satu halaman web yang bisa dibuka siapa saja: menerjemahkan kalimat menjadi isyarat, membaca isyarat menjadi teks dan suara, serta menyediakan kamus SIBI sebagai rujukan. Aplikasi juga harus ramah aksesibilitas, karena penggunanya justru kelompok yang paling sering terhambat antarmuka yang buruk.",
+        ],
+      },
+      {
+        id: "solusi",
+        title: "Solusi & fitur",
+        body: [
+          "Mode pertama menerima suara lewat Web Speech API atau teks yang diketik, lalu memecah kalimat menjadi kata utuh dan ejaan alfabetis. Hasilnya tampil sebagai kartu peragaan yang bisa diputar otomatis dengan pengatur kecepatan.",
+          "Mode kedua memakai kamera. MediaPipe membaca 21 titik koordinat tangan, lalu aplikasi mengenali alfabet statis A sampai Z dan sejumlah isyarat dinamis seperti J, Z, halo, ya, tidak, terima kasih, dan bagus. Gestur yang ditahan selama 0,8 detik otomatis dirangkai menjadi kata, dan hasil akhirnya dibacakan dengan text-to-speech Bahasa Indonesia.",
+          "Gemini AI Vision dipakai sebagai pemeriksa: pengguna dapat meminta umpan balik atas posisi tangan dan kelengkungan jari, lalu mendapat tips koreksi. Kamus SIBI interaktif memuat alfabet beserta panduan posisi jari, ditambah kosakata sehari-hari yang bisa dicari. Riwayat terjemahan disimpan di localStorage.",
+        ],
+      },
+      {
+        id: "tantangan",
+        title: "Tantangan",
+        body: [
+          "Isyarat dinamis jauh lebih sulit daripada isyarat statis. Bentuk tangan yang sama bisa berarti berbeda saat bergerak, sehingga aplikasi menghitung energi gerak dan lintasan titik tangan, bukan hanya pose akhir. Pencahayaan ruangan dan latar belakang yang ramai juga menurunkan akurasi, jadi antarmuka perlu memberi petunjuk posisi kamera yang jelas.",
+          "Menjaga latensi tetap rendah menuntut pemrosesan di sisi klien dan pembatasan jumlah inferensi per detik. Di sisi lain, dua arah terjemahan berarti dua model data berbeda, dan keduanya harus memakai kamus SIBI yang sama agar hasil konsisten.",
+        ],
+      },
+      {
+        id: "hasil",
+        title: "Hasil & status",
+        body: [
+          "IsyaratKita sudah live di isyaratkita.web.id dan dapat dipakai langsung dari peramban ponsel maupun desktop. Aplikasi mencakup dua arah terjemahan, kamus, riwayat lokal, dan pemeriksaan gestur dengan Gemini.",
+          "Proyek ini mengajarkan saya menyeimbangkan kecerdasan buatan dengan pengalaman pengguna: model yang akurat tetap tidak berguna kalau pengguna tidak tahu harus menaruh tangan di mana. Pengembangan berikutnya diarahkan ke kosakata isyarat yang lebih luas dan kalibrasi kamera yang lebih ramah pemula.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
