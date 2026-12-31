@@ -90,6 +90,69 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "kasir-cashless-skanilan",
+    title: "Kasir Cashless Skanilan",
+    context: "Proyek Sekolah",
+    role: "Solo",
+    year: "2026",
+    status: "Selesai · demo tidak dipublikasikan",
+    summary:
+      "Sistem kasir cashless untuk kantin sekolah: kasir membuat tagihan, siswa menempelkan kartu RFID, dan status transaksi muncul real-time.",
+    lead: "Kasir sekolah tanpa uang tunai, menghubungkan panel Livewire, API perangkat, dan firmware pembaca kartu RFID.",
+    stack: ["Laravel 11", "Filament v3", "Livewire", "Laravel Reverb", "PostgreSQL", "ESP8266", "RFID RC522", "PlatformIO"],
+    image: {
+      src: "/images/kasir-cashless.webp",
+      alt: "Tangkapan layar panel kasir Kasir Cashless Skanilan: daftar produk, keranjang, dan status menunggu tap kartu",
+      caption: "Panel kasir membuat tagihan, lalu menunggu tap kartu siswa.",
+    },
+    links: [
+      { label: "Source GitHub", href: "https://github.com/ghaniyfadhila-source/kasir-skanilan3", kind: "source" },
+    ],
+    sections: [
+      {
+        id: "ringkasan",
+        title: "Ringkasan",
+        body: [
+          "Kasir Cashless Skanilan adalah sistem pembayaran kantin sekolah berbasis kartu RFID. Kasir memilih produk di panel web, sistem membuat transaksi berstatus menunggu, siswa menempelkan kartu ke perangkat, dan status transaksi berubah menjadi berhasil atau gagal dalam hitungan detik.",
+          "Perangkat kerasnya memakai ESP8266 dengan pembaca RFID RC522, layar LCD, dan buzzer sebagai penanda hasil. Seluruh alur diikat oleh aplikasi Laravel 11 dengan panel admin Filament dan kanal WebSocket Laravel Reverb.",
+        ],
+      },
+      {
+        id: "masalah",
+        title: "Masalah & tujuan",
+        body: [
+          "Transaksi tunai di kantin sekolah lambat: uang receh, kembalian, dan pencatatan manual membuat antrean panjang saat jam istirahat. Pencatatan yang tersebar juga menyulitkan rekap penjualan dan pengecekan saldo siswa.",
+          "Targetnya satu alur yang cepat dan bisa diaudit: kasir tidak perlu menghitung uang, siswa cukup menempelkan kartu, dan setiap transaksi tercatat di basis data dengan status yang jelas. Perangkat harus bisa mendaftar sendiri, melaporkan kondisi, dan pulih saat jaringan bermasalah.",
+        ],
+      },
+      {
+        id: "solusi",
+        title: "Solusi & fitur",
+        body: [
+          "Panel kasir dibangun dengan Livewire di halaman admin: pilih produk, buat transaksi, lalu tunggu tap kartu. Halaman ini memantau status transaksi lewat WebSocket sehingga tidak perlu memuat ulang. Filament menangani data master produk, siswa, kartu, dan laporan penjualan.",
+          "Sisi perangkat memakai API khusus dengan token perangkat dan pembatasan laju permintaan. Endpoint mencakup pendaftaran perangkat, pengecekan transaksi tertunda, pemrosesan tap, heartbeat, pembuatan transaksi, status, pembatalan, dan kanal WebSocket untuk dorongan status real-time.",
+          "Firmware berjalan sebagai mesin status: boot, menyambung WiFi lewat captive portal, mendaftar ke API untuk mendapat token, idle dengan layar siap, menunggu tap selama tiga puluh detik, memproses, lalu memberi umpan suara dan tampilan sebelum kembali idle. Kegagalan jaringan dicoba ulang tiga kali sebelum kembali ke awal.",
+        ],
+      },
+      {
+        id: "tantangan",
+        title: "Tantangan",
+        body: [
+          "Menyinkronkan dua dunia yang berbeda kecepatan adalah bagian tersulit. Panel web menunggu, perangkat menunggu, dan keduanya harus sepakat kapan transaksi kedaluwarsa atau dibatalkan. Solusinya adalah transaksi berstatus yang eksplisit, batas waktu tunggu, dan pembatalan hanya oleh kasir pemilik atau admin.",
+          "Keamanan perangkat juga krusial karena endpoint dapat dipanggil dari luar jaringan sekolah. Setiap perangkat memakai token sendiri, semua endpoint dibatasi laju, dan transaksi hanya boleh dibuat oleh konsol yang memintanya. Di sisi perangkat, WiFiManager menangani penyiapan jaringan tanpa menanam kata sandi di firmware.",
+        ],
+      },
+      {
+        id: "hasil",
+        title: "Hasil & status",
+        body: [
+          "Hasilnya adalah alur kasir yang utuh dari panel sampai firmware: pembuatan tagihan, tap kartu, umpan balik di perangkat, dan status real-time di layar kasir. Basis data berjalan di SQLite untuk pengembangan dan PostgreSQL untuk penggunaan bersama.",
+          "Proyek ini menjadi latihan integrasi paling padat yang saya kerjakan: Laravel, Livewire, WebSocket, API ber-token, dan firmware ESP8266 dalam satu sistem. Demo publik tidak disediakan karena sistem terhubung ke data siswa dan perangkat fisik sekolah; kode sumber tersedia di GitHub.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
